@@ -1,0 +1,201 @@
+{
+  "run_id": "20261229-235605",
+  "started": "2026-12-29T23:56:05",
+  "plan_version": 1,
+  "git_commit": "d568724",
+  "git_dirty": true,
+  "device": "iPhone 17 simulator (iOS 27.3)",
+  "note": "baseline run",
+  "results": {
+    "HOME-01": {
+      "status": "PASS",
+      "notes": "Timeline loads: boosted post by Gina with avatar, name, handle, time, globe icon, content, link card, action bar; no error. Minor: custom emoji shortcodes (:partyparrot:) shown as literal text, not rendered.",
+      "updated": "2026-12-29T23:57:03"
+    },
+    "HOME-02": {
+      "status": "PASS",
+      "notes": "Scrolled ~25 swipes; content length grew (scroll bar 52 -> 126 pages) so more posts loaded, down to 3 wk old posts. Did not observe duplicates in visible rows; spinner not captured (transient).",
+      "updated": "2026-12-29T23:58:07"
+    },
+    "HOME-03": {
+      "status": "PASS",
+      "notes": "Pulled down at top; list intact and back at top. Spinner not captured in screenshot (transient). Note: after scrolling back to top the scroll bar page count dropped 126->28 (list appeared trimmed/refreshed).",
+      "updated": "2026-12-29T23:59:12"
+    },
+    "HOME-04": {
+      "status": "PASS",
+      "notes": "Menu lists Lists, Direct Messages, Bookmarks, Favourites. All open with titles and back button returns to Home. Lists and DMs show empty states (Lists centered; DMs empty state sits near top, slightly inconsistent). Bookmarks/Favourites show posts. First post in Bookmarks/Favourites (Dylan Owen) shows a plain grey rectangle for its media (placeholder, possibly failed image or unsupported attachment).",
+      "updated": "2026-12-30T00:00:08"
+    },
+    "HOME-05": {
+      "status": "PASS",
+      "notes": "Single images (buses, comic) fit 324pt row width (x=66..390) with rounded corners, square/aspect proportions, ALT badge shown. 2x2 image grid (Kenney post, seen in Favourites) laid out cleanly. No overflow/overlap. Exception: Dylan Owen post shows grey empty box for media (see HOME-04).",
+      "updated": "2026-12-30T00:00:32"
+    },
+    "HOME-06": {
+      "status": "PASS",
+      "notes": "Link cards (Fosstodon fundraiser, Percolately, Comic Sands, The Big Picture) show image, provider, title, description; titles truncate with ellipsis, nothing clipped. No poll found in ~60 posts scanned, so poll rendering untested.",
+      "updated": "2026-12-30T00:01:01"
+    },
+    "POST-01": {
+      "status": "FAIL",
+      "notes": "Repro: Home, George Takei post 'Oh, how far the mighty have fallen' (0 favs). Tap star: fills yellow, count 1. Tap again: star reverts to outline but count label stays '1' (should disappear/0). Count only corrected to blank after a later boost tap refreshed the status. Suspected cause: after unfavourite the app replaces the optimistic state with the server response, which for remote posts still carries the stale favourites_count (or the revert path does not decrement the count). Icon state itself reverted; post state restored.",
+      "updated": "2026-12-30T00:02:00"
+    },
+    "POST-02": {
+      "status": "FAIL",
+      "notes": "Repro: same post (boost count 4). Tap boost: icon turns green, count 5 (ok). Tap again: icon reverts to normal but count stays 5 (should return to 4). Same stale-count-after-undo pattern as POST-01; suspected cause in APIClient/PagedListModel status update applying server response with stale reblogs_count. Boost state restored.",
+      "updated": "2026-12-30T00:02:01"
+    },
+    "POST-03": {
+      "status": "PASS",
+      "notes": "Bookmark icon filled orange immediately; post appeared at top of Bookmarks; tapping icon there removed it (outline); reverted. BUG (minor): going back to Home, the same post still showed bookmark.fill / 'Remove Bookmark' (stale local state, no shared status store across views); also Home showed stale boost count 5 vs 4 in Bookmarks. I tapped it once more in Home to resync; now shows Bookmark.",
+      "updated": "2026-12-30T00:03:05"
+    },
+    "POST-04": {
+      "status": "PASS",
+      "notes": "Others' post menu: Share, Copy Link, Open in Browser, Mute Conversation, Mute @user, Block @user, Report. Own post menu (Profile): Share, Copy Link, Open in Browser, Mute Conversation, Edit, Pin to Profile, Delete. Dismissed without choosing.",
+      "updated": "2026-12-30T00:05:07"
+    },
+    "POST-05": {
+      "status": "PASS",
+      "notes": "Post detail opens with larger post, full date ('23. December 2026 at 23:00'), '4 boosts / 0 favourites' links (Boosted By list opened with 4 accounts, back works), replies below with 'Reply' markers and counts. Detail shows correct counts, confirming Home counts were stale (POST-01/02). Cosmetic: entering the detail screen briefly showed rounded-corner screen frame during transition.",
+      "updated": "2026-12-30T00:03:52"
+    },
+    "POST-06": {
+      "status": "PASS",
+      "notes": "Tapping #AIEngineering opened in-app hashtag timeline '#AIEngineering' with Follow button; tapping @Sicherheitspod opened that profile in-app. (Note: first mention tap attempt landed on the tab bar because the link sat under it; not an app bug.)",
+      "updated": "2026-12-30T00:05:39"
+    },
+    "PROF-01": {
+      "status": "PASS",
+      "notes": "Sicherheitshalber profile: header image, avatar, name, handle, bio, 2 profile fields (links in blue), counts 1284/5/5809, Follow button, Posts/Replies/Media control all render correctly. Minor: nav title shows name; emoji in post content render fine.",
+      "updated": "2026-12-30T00:05:39"
+    },
+    "PROF-02": {
+      "status": "PASS",
+      "notes": "Switched Posts/Replies/Media slowly and rapid-fire (6 taps in a row); selected segment always matched final tap (ended on Replies). List content for this profile was indistinguishable between tabs at the top (all posts have media/no replies), so per-tab filtering could not be strongly verified; no stale-list or segment/list mismatch observed.",
+      "updated": "2026-12-30T00:06:41"
+    },
+    "PROF-03": {
+      "status": "PASS",
+      "notes": "Followers list loaded (avatars, names, handles, bios) and row tap opened that profile (Rob1963). Following (count 5) displayed 'No Accounts' empty state - likely the account hides its network (server returns empty) but could be an app bug, unverified. Observation: handles in lists from a remote profile have no domain (e.g. @Rob1963, @tintin) because acct is relative to the remote server; opening such a row may resolve against the wrong instance - worth checking (suspected: use account.url/lookup on origin domain).",
+      "updated": "2026-12-30T00:07:20"
+    },
+    "PROF-04": {
+      "status": "PASS",
+      "notes": "Profile ellipsis menu (not following) lists Share, Open in Browser, Mute, Block, Report. Dismissed without choosing; notification options not applicable (not following).",
+      "updated": "2026-12-30T00:07:33"
+    },
+    "COMP-01": {
+      "status": "PASS",
+      "notes": "Compose sheet opened titled 'New Post' with text view reported Keyboard Focused and caret visible (software keyboard not drawn in simulator screenshot, likely hardware keyboard connected). Cancel dismissed immediately back to Home. Visual nit: toolbar icon tints inconsistent (media and visibility icons black, poll and CW blue).",
+      "updated": "2026-12-30T00:08:10"
+    },
+    "COMP-02": {
+      "status": "PASS",
+      "notes": "Typed 'Hello #te': chips (#technology 144 recent posts, #Tech 86, #telaviv 57, horizontally scrollable) appeared above toolbar after ~1-2 s debounce (not instantly). Tapping #technology replaced '#te' with '#technology ' + trailing space; counter 482.",
+      "updated": "2026-12-30T00:08:39"
+    },
+    "COMP-03": {
+      "status": "PASS",
+      "notes": "CW toggle shows a 'Content warning' field above the text. Visibility menu lists Mentioned people only, Followers only, Quiet public, Public (checkmark on Public). Poll toggle shows Choice 1/Choice 2, Add Choice, duration '1 day' picker, 'Allow multiple choices' switch. Nit: CW and poll toggle buttons give no distinct active-state styling.",
+      "updated": "2026-12-30T00:09:35"
+    },
+    "COMP-04": {
+      "status": "PASS",
+      "notes": "Empty text: Post button Disabled (per hierarchy) and counter 500; typing 'abc' enables Post (counter 497); counter decremented per character earlier (491 after 9 chars). Nit: Post button looks visually identical in enabled and disabled states (no dimming).",
+      "updated": "2026-12-30T00:09:36"
+    },
+    "COMP-05": {
+      "status": "PASS",
+      "notes": "Posted 'GUI test post #test' (poll and CW toggled off first): sheet dismissed, post appeared at top of Home within ~3 s ('29 sec ago'). Delete via ellipsis -> 'Delete this post?' confirmation popover -> post removed. Post reverted. UX nit: after publishing, Home stayed at its previous scroll offset (mid-list) instead of scrolling to top so the new post is not visible until scrolling up; pull/scroll showed it.",
+      "updated": "2026-12-30T00:11:25"
+    },
+    "COMP-06": {
+      "status": "PASS",
+      "notes": "Reply sheet titled 'Reply', shows 'Replying to George Takei' banner with avatar and snippet, prefilled '@georgetakei@universeodon.com ' with caret after it, counter 470. Cancel dismissed without a discard prompt.",
+      "updated": "2026-12-30T00:11:43"
+    },
+    "EXPL-01": {
+      "status": "PASS",
+      "notes": "Local, Federated, Trending each loaded a different list (Local: German-language server posts; Federated: very recent posts from many servers; Trending: popular posts with high counts). Segment highlight matched list each time.",
+      "updated": "2026-12-30T00:12:16"
+    },
+    "NOTI-01": {
+      "status": "PASS",
+      "notes": "All shows 1 notification (Max favourited your post, 11 hr ago); Mentions shows empty state 'No Notifications' with greyed (disabled) Clear All button. Did not touch Clear All.",
+      "updated": "2026-12-30T00:12:42"
+    },
+    "NOTI-02": {
+      "status": "PASS",
+      "notes": "Row layout clean: gold star icon at left, avatar, bold 'Max' + 'favourited your post', grey snippet 'This is a #test', right-aligned '11 hr ago'. Tapping opened the post detail. Nit: detail shows '1 favourites' (no singular pluralisation; use stringsdict/plural rules). Only one notification existed so only one row type inspected.",
+      "updated": "2026-12-30T00:12:56"
+    },
+    "SRCH-01": {
+      "status": "FAIL",
+      "notes": "Discover view shows Followed Hashtags (#tunetuesday, #Unicef), Trending Hashtags and Suggested People (avatar/bio/Follow render fine). DEFECT: two blank ~61pt gaps in the Trending Hashtags list - one directly under the 'Trending Hashtags' header (before #openallhours) and one between #40c3 and #photography; absent from hierarchy, persists after waiting. ROOT CAUSE (from SYS-01 log): LazyVStackLayout 'ID tunetuesday / Unicef is used by multiple child views' - same tags appear in Followed and Trending sections and share the same explicit ForEach/.id (tag name) in one LazyVStack, so SwiftUI drops/blanks the duplicates. Fix: use section-prefixed ids (e.g. \"followed-\\(name)\", \"trending-\\(name)\").",
+      "updated": "2026-12-30T00:22:41"
+    },
+    "SRCH-02": {
+      "status": "PASS",
+      "notes": "Query 'mastodon': results appeared after ~3-10 s (blank list immediately after typing, then People section followed by Posts section; Hashtags section exists further down). Nit: results lag is noticeable and there is no progress indicator shown during the blank period.",
+      "updated": "2026-12-30T00:14:57"
+    },
+    "SRCH-03": {
+      "status": "PASS",
+      "notes": "People scope shows only accounts, Posts scope only statuses (with link card, action bar), Hashtags scope only tags with '#tag, N posts in the last 2 days' rows. Scope bar highlights selection. Note: scroll offset from All persisted into People scope (list opened mid-way) instead of resetting to top.",
+      "updated": "2026-12-30T00:14:57"
+    },
+    "SRCH-04": {
+      "status": "PASS",
+      "notes": "Tapping #mastodon opened in-app hashtag timeline with title '#mastodon', back button and a Follow button in the toolbar (not tapped). Posts loaded.",
+      "updated": "2026-12-30T00:15:11"
+    },
+    "ME-01": {
+      "status": "PASS",
+      "notes": "Own profile: header image, avatar, 'maxbob_dev', @handle, Bot badge, bio 'My bio', counts, Edit Profile button, Posts/Replies/Media control, posts list all render. Inconsistency: Following count read '5' at 00:04 (first open) but '23' at 00:15 (Following list shows many accounts) - first render showed a stale/cached count; I did not follow anyone. Profile tab also retains old scroll offset when re-selected.",
+      "updated": "2026-12-30T00:16:12"
+    },
+    "ME-02": {
+      "status": "PASS",
+      "notes": "All ten entries opened with correct titles and Back returned to profile: Bookmarks, Favourites, Lists (empty), Direct Messages (empty), Follow Requests ('No Accounts'), Suggested People, Muted Accounts, Blocked Accounts (title-checked), Appearance, Settings. Back button label is 'maxbob_dev'. No errors.",
+      "updated": "2026-12-30T00:20:56"
+    },
+    "ME-03": {
+      "status": "PASS",
+      "notes": "Suggested People opened with Follow buttons per row. Tapped Follow on Mattias Lind: button became 'Following' (grey) after the request (spinner not captured - screenshot is taken after completion, ~1 s); tapped again: reverted to 'Follow' blue. Reverted, no residual follow. Nit: button width changes between Follow and Following, shifting the bio text column slightly.",
+      "updated": "2026-12-30T00:18:04"
+    },
+    "ME-04": {
+      "status": "PASS",
+      "notes": "Edit Profile sheet: Images (Change Avatar / Change Header thumbnails), Display Name 'maxbob_dev', Bio 'My bio', four Profile Fields (Label/Content placeholders), Privacy toggles (Require follow requests off, bot account on, Suggest account off), Cancel and Save buttons. Cancel closed sheet with no changes. Nit: Bio text inset differs from Display Name text inset.",
+      "updated": "2026-12-30T00:21:30"
+    },
+    "ME-05": {
+      "status": "FAIL",
+      "notes": "Theme applies, but switching to/from Midnight (color scheme change) jumps to Home and pops all navigation stacks. Ocean/Sunset fine. (Reclassified from PASS by reviewer.)",
+      "updated": "2026-12-30T00:23:00"
+    },
+    "ME-06": {
+      "status": "PASS",
+      "notes": "Settings: Accounts section with maxbob_dev (@maxbob_dev@det.social) checked + Add Account; 'Theme & Appearance' link; Server: name det.social, version 4.5.26, character limit 500; About: App MastoFree, Source Code. Did not touch sign-out/accounts.",
+      "updated": "2026-12-30T00:20:55"
+    },
+    "LAY-01": {
+      "status": "PASS",
+      "notes": "Landscape Home: nav bar, centered readable column (~750pt max width) with generous side margins, text/link/action bars intact, no clipping or overlap; floating tab bar overlays bottom content (same as portrait). Rotated back to portrait.",
+      "updated": "2026-12-30T00:22:08"
+    },
+    "LAY-02": {
+      "status": "SKIPPED",
+      "notes": "iPad simulator not run (per instructions).",
+      "updated": "2026-12-30T00:22:08"
+    },
+    "SYS-01": {
+      "status": "FAIL",
+      "notes": "No crash/termination (pid 61945 stable all run). App-originated runtime warning, repeated 3x each: '[Invalid Configuration] LazyVStackLayout: the ID ... explicitID: \"tunetuesday\" / \"Unicef\" is used by multiple child views, this will give undefined results!' - logged when Search discover list shown; the tags #tunetuesday and #Unicef are in both Followed Hashtags and Trending Hashtags sections so the ForEach ids collide (root cause of the blank gaps in SRCH-01). Other log noise is simulator/system only (UIKBRenderingLog, CHHaptic hapticpatternlibrary.plist missing, CVPixelBufferCreate -6680, UIScreen coordinate conversion, ICC 'Invalid profile', UIContextMenuInteraction no menu visible, KeyboardTrackingCoordinator conversion error on rotation). No failed network request logs.",
+      "updated": "2026-12-30T00:22:41"
+    }
+  }
+}

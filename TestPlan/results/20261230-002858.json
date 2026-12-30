@@ -1,0 +1,201 @@
+{
+  "run_id": "20261230-002858",
+  "started": "2026-12-30T00:28:58",
+  "plan_version": 1,
+  "git_commit": "d568724",
+  "git_dirty": true,
+  "device": "iPhone 17 simulator (iOS 27.3)",
+  "note": "after fixing baseline issues",
+  "results": {
+    "HOME-01": {
+      "status": "PASS",
+      "notes": "Posts show avatar, name, handle, time, visibility icon, content, action bar. Custom emoji in display name (Jan Wildeboer) render as images.",
+      "updated": "2026-12-30T00:31:18"
+    },
+    "HOME-02": {
+      "status": "PASS",
+      "notes": "Scrolled ~30 swipes; timeline extended from 22 min ago to 5 days ago, no duplicates seen.",
+      "updated": "2026-12-30T00:31:18"
+    },
+    "HOME-03": {
+      "status": "PASS",
+      "notes": "Pull from top: list reloaded and new post (2 min ago) appeared at top, list retained. Spinner itself not captured in screenshot.",
+      "updated": "2026-12-30T00:32:49"
+    },
+    "HOME-04": {
+      "status": "PASS",
+      "notes": "Lists (No Lists empty state), Direct Messages (empty state), Bookmarks and Favourites (lists) open with titles; Back returns each time. Media with unavailable preview shows placeholder with icon and 'Preview unavailable' (Dylan Owen post in Bookmarks).",
+      "updated": "2026-12-30T00:32:49"
+    },
+    "HOME-05": {
+      "status": "PASS",
+      "notes": "Single image (patent art boost) fits width; video poster black with play button fits. Multi-image post not seen.",
+      "updated": "2026-12-30T00:31:18"
+    },
+    "HOME-06": {
+      "status": "PASS",
+      "notes": "Link card (NYT Kevin Beaumont) shows image, provider, title, snippet, not clipped. No poll found in scrolled range.",
+      "updated": "2026-12-30T00:31:19"
+    },
+    "POST-01": {
+      "status": "PASS",
+      "notes": "Remote IFIN post (0 favs): star fills yellow, count 1; second tap reverts to outline and count label disappears (original). Fix verified.",
+      "updated": "2026-12-30T00:33:59"
+    },
+    "POST-02": {
+      "status": "PASS",
+      "notes": "Same post (3 boosts): boost turns green count 4; second tap reverts to icon normal and count 3. Fix verified.",
+      "updated": "2026-12-30T00:33:59"
+    },
+    "POST-03": {
+      "status": "PASS",
+      "notes": "Bookmarked on Home; appears at top of Bookmarks as filled orange; un-bookmarked there (row stays until refresh, normal); back on Home icon is outline - state consistent across screens.",
+      "updated": "2026-12-30T00:33:59"
+    },
+    "POST-04": {
+      "status": "PASS",
+      "notes": "Others' post (IFIN): Share, Copy Link, Open in Browser, Mute Conversation, Mute @user, Block @user, Report. Own post: Share, Copy Link, Open in Browser, Mute Conversation, Edit, Pin to Profile, Delete (Mute/Block/Report absent).",
+      "updated": "2026-12-30T00:40:12"
+    },
+    "POST-05": {
+      "status": "PASS",
+      "notes": "Detail shows larger post, full date '30. December 2026 at 0:29', '3 boosts' and '1 favourite' (singular fixed; '0 favourites' plural ok). Favourites link opens 'Favourited By' list. Back OK, Home state consistent after unfavouriting in detail. No replies/ancestors on this post to inspect.",
+      "updated": "2026-12-30T00:36:50"
+    },
+    "POST-06": {
+      "status": "PASS",
+      "notes": "#ThreatIntel opens in-app hashtag timeline with Follow button; @pr14minus mention (Explore) opens Moeveninsel profile in-app.",
+      "updated": "2026-12-30T00:40:31"
+    },
+    "PROF-01": {
+      "status": "PASS",
+      "notes": "IFIN profile: header, avatar, name, handle, bio, fields (verified checkmark), counts 686/68/1937, Follow button all render.",
+      "updated": "2026-12-30T00:36:51"
+    },
+    "PROF-02": {
+      "status": "PASS",
+      "notes": "Posts/Replies/Media switched; list content changes each time (Media shows different media/reply items). Minor: each tab switch scrolls the profile back to top (header), tab control then sits under floating tab bar until scrolled.",
+      "updated": "2026-12-30T00:36:51"
+    },
+    "PROF-03": {
+      "status": "PASS",
+      "notes": "Followers lists 3 accounts (remote account limited), rows open profile (kme70). Following shows 'No Accounts' empty state w/ explanation.",
+      "updated": "2026-12-30T00:36:51"
+    },
+    "PROF-04": {
+      "status": "PASS",
+      "notes": "Menu lists Share, Open in Browser, Mute, Block, Report (not following so no notification options). Dismissed without selecting.",
+      "updated": "2026-12-30T00:36:51"
+    },
+    "COMP-01": {
+      "status": "PASS",
+      "notes": "New Post sheet opens with keyboard focus on text view; Cancel dismisses to Home.",
+      "updated": "2026-12-30T00:39:01"
+    },
+    "COMP-02": {
+      "status": "PASS",
+      "notes": "Typed 'Hello #te': chips (#technology 145 recent posts, #Tech 87, #telaviv 57...) appear above toolbar after ~1s; tapping #technology gives 'Hello #technology ' with trailing space, counter 482.",
+      "updated": "2026-12-30T00:39:01"
+    },
+    "COMP-03": {
+      "status": "PASS",
+      "notes": "CW toggle: field appears and CW icon shows blue circle highlight. Poll: editor shows Choice 1/2, Add Choice, duration '1 day', multiple-choice toggle; poll icon highlighted. Visibility menu lists 4 options (Mentioned people only, Followers only, Quiet public, Public w/ checkmark); non-public icon (moon) highlighted. Minor: with keyboard up the poll editor's 'Allow multiple choices' row is partly hidden behind toolbar (needs scroll).",
+      "updated": "2026-12-30T00:39:02"
+    },
+    "COMP-04": {
+      "status": "FAIL",
+      "notes": "Counter decreases (500 -> 491 -> 482) and Post enabled with blue fill when text typed. Disabled state (empty): hierarchy says Disabled, but visually Post is a white glass button with full-black label identical to Cancel - label not dimmed, so it does not clearly look disabled (only lacks blue fill). Suspected: disabled style needs .opacity/.foregroundStyle(.secondary) on glass button.",
+      "updated": "2026-12-30T00:39:02"
+    },
+    "COMP-05": {
+      "status": "FAIL",
+      "notes": "Functional flow works: posted 'GUI test post #test', Home scrolled to top and showed it (fix verified); Delete from ellipsis -> 'Delete this post?' confirmation -> removed. DEFECT (minor): new post's timestamp initially read 'in 0 sec' (future-time wording) before changing to '22 sec ago'. Repro: publish post, look at relative time immediately. Suspected cause: RelativeDateTimeFormatter with server created_at slightly ahead of device clock; clamp to now (max(date, Date.now)).",
+      "updated": "2026-12-30T00:40:12"
+    },
+    "COMP-06": {
+      "status": "PASS",
+      "notes": "Reply sheet titled Reply, banner 'Replying to IFIN...' with snippet, prefilled @ifin@infosec.exchange; Cancel dismissed without prompt.",
+      "updated": "2026-12-30T00:39:02"
+    },
+    "EXPL-01": {
+      "status": "PASS",
+      "notes": "Local, Federated and Trending each load their own list (initial attempts hit transient TLS errors from det.social with 'Couldn't Load' + Try Again; after retry later both loaded). Notes: error state persists when switching away/back until Try Again tapped; ~25s spinner before TLS error.",
+      "updated": "2026-12-30T00:52:45"
+    },
+    "NOTI-01": {
+      "status": "PASS",
+      "notes": "All shows one notification ('Max favourited your post'); Mentions shows 'No Notifications' empty state. Initially failed with transient TLS errors (see earlier), succeeded after Try Again. Note: error state is sticky across tab/segment switches until Try Again tapped. Trash/clear button not touched.",
+      "updated": "2026-12-30T00:53:48"
+    },
+    "NOTI-02": {
+      "status": "PASS",
+      "notes": "Row: yellow star icon, avatar, bold 'Max' + 'favourited your post', snippet 'This is a #test', time '11 hr ago' laid out cleanly; tapping opens the post detail (maxbob_dev post with '1 favourite' singular).",
+      "updated": "2026-12-30T00:53:48"
+    },
+    "SRCH-01": {
+      "status": "PASS",
+      "notes": "Discover (after retry; first load hit TLS error and showed empty view with no error/retry UI - see note) shows Followed Hashtags (#tunetuesday, #Unicef), Trending Hashtags (evenly spaced, no blank gaps, same tags in both sections) and Suggested People. No 'ID ... used by multiple child views' warnings in logs. NOTE: when trends/tags request failed with TLS error the Discover tab stayed blank with no error message or retry.",
+      "updated": "2026-12-30T00:46:11"
+    },
+    "SRCH-02": {
+      "status": "PASS",
+      "notes": "'mastodon': progress spinner shown while searching, then People (European Commission, Mastodon x2, ...), Hashtags, Posts sections appear.",
+      "updated": "2026-12-30T00:46:11"
+    },
+    "SRCH-03": {
+      "status": "PASS",
+      "notes": "Scopes People/Posts/Hashtags each show only matching type; after scrolling People and switching to Posts, list starts at top (first row fully visible). Fix verified.",
+      "updated": "2026-12-30T00:46:11"
+    },
+    "SRCH-04": {
+      "status": "PASS",
+      "notes": "Tapping #mastodon opens in-app hashtag timeline with Follow button in toolbar; custom emoji in post/display names render as images.",
+      "updated": "2026-12-30T00:46:11"
+    },
+    "ME-01": {
+      "status": "PASS",
+      "notes": "Own profile on first open: header image, avatar, name, Bot badge, bio 'My bio', counts 4 Posts / 23 Following / 0 Followers (correct on first open), Edit Profile button, Posts/Replies/Media tabs and posts list render.",
+      "updated": "2026-12-30T00:50:22"
+    },
+    "ME-02": {
+      "status": "PASS",
+      "notes": "All entries opened and Back returned to profile: Bookmarks, Favourites, Lists (No Lists), Direct Messages (empty), Follow Requests (No Accounts), Suggested People (list), Muted Accounts and Blocked Accounts (No Accounts), Appearance, Settings. Bookmarks and Favourites show identical content (both contain 'You know who you are...' + nixCraft post, both flagged fav+bookmarked) - plausible test data, not verified as bug.",
+      "updated": "2026-12-30T00:50:21"
+    },
+    "ME-03": {
+      "status": "PASS",
+      "notes": "Suggested People: tapped Follow on Gabz -> button changed to 'Following' (spinner too brief to capture in screenshot); tapped again -> back to 'Follow'. Reverted.",
+      "updated": "2026-12-30T00:50:22"
+    },
+    "ME-04": {
+      "status": "PASS",
+      "notes": "Edit Profile sheet: Change Avatar/Header images, Display Name 'maxbob_dev', Bio 'My bio', 4 empty profile field rows, Privacy toggles (follow requests off, bot account on, discoverable off); Cancel closes without saving.",
+      "updated": "2026-12-30T00:50:59"
+    },
+    "ME-05": {
+      "status": "PASS",
+      "notes": "Opened Appearance, Preset Ocean (blue, rounded-square avatars), Sunset (orange, serif), Midnight (dark, monospace, purple), Default (original). Switching to and from Midnight stayed on the Appearance screen: no reset to Home, no popped navigation (fix verified). Default restored.",
+      "updated": "2026-12-30T00:50:22"
+    },
+    "ME-06": {
+      "status": "PASS",
+      "notes": "Settings: Accounts (maxbob_dev checked, Add Account), Appearance 'Theme & Appearance' link, Server (det.social, 4.5.26, char limit 500), About (MastoFree, Source Code). Did not scroll to or tap anything sign-out related.",
+      "updated": "2026-12-30T00:50:22"
+    },
+    "LAY-01": {
+      "status": "PASS",
+      "notes": "Home rotated to landscapeLeft: nav bar, floating tab bar and posts re-laid out, media width capped/centered, nothing clipped or overlapping; rotated back to portrait fine.",
+      "updated": "2026-12-30T00:54:02"
+    },
+    "LAY-02": {
+      "status": "SKIPPED",
+      "notes": "iPad not run (iPhone 17 session only).",
+      "updated": "2026-12-30T00:54:02"
+    },
+    "SYS-01": {
+      "status": "PASS",
+      "notes": "No crash (pid 67224 stable throughout). No 'ID ... used by multiple child views' / Invalid Configuration warnings in the log although Search discover (with duplicate tags in Followed+Trending) was shown (fix verified). Remaining log noise is simulator/system only (UIKBRenderingLog, CHHaptic pattern library, CVPixelBufferCreate -6680, UIScreen coordinate conversion, ICC profile). Failed requests: 8 transient NSURLErrorDomain -1200 TLS errors to det.social (notifications, timelines/public, trends/statuses, trends/tags) - environment/VPN (utun7) related; all succeeded on retry. One app-originated minor: '[framework] CoreUI: CUICatalog initWithName:fromBundle ... unable to find a bundle ... identifier devplaceholder.J5CZC84Z.MyApp' x2 at 00:37:09 when opening Compose (possible missing asset-catalog/named image lookup).",
+      "updated": "2026-12-30T00:54:02"
+    }
+  }
+}
